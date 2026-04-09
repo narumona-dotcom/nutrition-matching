@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&family=Itim&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-kanit: "Kanit", sans-serif;
+  --font-itim: "Itim", cursive;
+  /* ปรับโทนสี Glass ให้เป็นแนวพาสเทลหวานๆ */
+  --color-glass-blue: rgba(186, 230, 253, 0.4);
+  --color-glass-purple: rgba(233, 213, 255, 0.4);
+  --color-glass-pink: rgba(252, 231, 243, 0.4);
+  --color-glass-orange: rgba(255, 237, 213, 0.4);
+  --color-glass-green: rgba(220, 252, 231, 0.4);
+}
+
+:root {
+  /* สีตัวอักษรแบบละมุน (Soft Slate) ไม่ดำสนิท ช่วยลดอาการล้าของสายตา */
+  --foreground: #475569; 
+  --heading-color: #334155;
+  --background: #fdfbff;
+}
+
+body {
+  /* ไล่สีพื้นหลังแบบพาสเทลฟุ้งๆ */
+  background: linear-gradient(135deg, #fdfbff 0%, #fff1f2 50%, #f5f3ff 100%);
+  color: var(--foreground);
+  min-height: 100vh;
+  font-family: var(--font-kanit);
+  font-weight: 300; 
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* เอฟเฟกต์กระจกสไตล์หน้าใส (Frosted Glass) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(203, 213, 225, 0.3);
+  border-radius: 28px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 50px -12px rgba(100, 116, 139, 0.25);
+}
+
+/* แสง Glow โทนพาสเทลหวานๆ */
+.glow-blue { box-shadow: 0 0 25px rgba(186, 230, 253, 0.6); }
+.glow-purple { box-shadow: 0 0 25px rgba(233, 213, 255, 0.6); }
+.glow-orange { box-shadow: 0 0 25px rgba(255, 237, 213, 0.6); }
+.glow-green { box-shadow: 0 0 25px rgba(220, 252, 231, 0.6); }
+.glow-pink { box-shadow: 0 0 25px rgba(252, 231, 243, 0.6); }
+
+/* ปรับหัวข้อให้ดูละมุน ไม่หนาเตอะ */
+h1, h2, h3, .main-title {
+  color: var(--heading-color);
+  letter-spacing: 0.02em;
+  font-family: var(--font-itim);
+  font-weight: 400; /* สำหรับฟอนต์ Itim ความหนาระดับนี้จะดูบางกำลังดี */
+}
+
+p {
+  color: #64748b;
+}
+
+/* ปุ่มกดให้ใช้ตัวอักษรที่อ่านง่ายขึ้น */
+.btn-soft {
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: white;
+}
+
+/* Background Orbs - Adjusted for Sweet Nutrition Theme */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -10;
+  pointer-events: none;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(2%, 2%) scale(1.05); }
+}
+
+.orb-1 {
+  top: -5%;
+  left: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: rgba(251, 207, 232, 0.4); /* pink-200: #fbcfe8 */
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  bottom: -5%;
+  right: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: rgba(219, 234, 254, 0.4); /* blue-100: #dbeafe */
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  top: 20%;
+  right: 15%;
+  width: 35vw;
+  height: 35vw;
+  background: rgba(243, 232, 255, 0.3); /* purple-100: #f3e8ff */
+  animation-delay: -10s;
+}
+
+.orb-4 {
+  bottom: 20%;
+  left: 10%;
+  width: 30vw;
+  height: 30vw;
+  background: rgba(255, 237, 213, 0.3); /* orange-100: #ffedd5 */
+  animation-delay: -15s;
+}
+
+/* Card Flip Styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
